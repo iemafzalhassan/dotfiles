@@ -75,7 +75,7 @@ install_packages() {
   info "Installing packages..."
   brew install \
     git zsh neovim tmux fzf zoxide bat eza ripgrep fd jq yq \
-    lazygit lazydocker tldr thefuck delta nvm \
+    lazygit lazydocker tldr thefuck delta nvm starship kubectx \
     kubectl helm terraform docker
 
   if [ "$OS_FAMILY" = "macos" ]; then
@@ -138,6 +138,15 @@ link_configs() {
   link "$DOTFILES_DIR/.gitconfig"     "$HOME/.gitconfig"
   link "$DOTFILES_DIR/.vimrc"         "$HOME/.vimrc"
   link "$DOTFILES_DIR/ghostty/config" "$HOME/.config/ghostty/config"
+  # On macOS Ghostty also reads Application Support/.../config AFTER the XDG
+  # file, which would override the repo config. Move it aside if present.
+  local ghostty_as="$HOME/Library/Application Support/com.mitchellh.ghostty/config"
+  if [ "$OS_FAMILY" = "macos" ] && [ -f "$ghostty_as" ] && [ ! -L "$ghostty_as" ]; then
+    mkdir -p "$BACKUP_DIR"
+    mv "$ghostty_as" "$BACKUP_DIR/ghostty-appsupport-config"
+    warn "Moved Ghostty Application Support config -> $BACKUP_DIR/"
+  fi
+  link "$DOTFILES_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
   link "$DOTFILES_DIR/spaceship/config.zsh" "$HOME/.config/spaceship/config.zsh"
   link "$DOTFILES_DIR/nvim"           "$HOME/.config/nvim"
   # Local-only secrets file (never in git) — create if missing

@@ -1,0 +1,74 @@
+
+# ==========================================================
+# AFZAL HASSAN | STARSHIP PROMPT
+# Catppuccin Mocha | DevOps Command Center
+# ==========================================================
+
+add_newline = true
+command_timeout = 1000
+scan_timeout = 30
+
+format = """
+[╭─](bold fg:#89b4fa)\
+$directory\
+$git_branch\
+$git_status\
+$kubernetes\
+$aws\
+$cmd_duration\
+$line_break\
+[╰─](bold fg:#89b4fa)\
+$character
+"""
+
+# -------------------- DIRECTORY ---------------------------
+
+[directory]
+style = "bold fg:#89b4fa"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+read_only_style = "bold fg:#f38ba8"
+
+# -------------------- GIT -------------------------------
+
+[git_branch]
+symbol = " "
+style = "bold fg:#cba6f7"
+format = " [$symbol$branch]($style)"
+
+[git_status]
+style = "bold fg:#f9e2af"
+format = " [$all_status$ahead_behind]($style)"
+
+# -------------------- KUBERNETES -------------------------
+
+[kubernetes]
+disabled = false
+symbol = "󱃾 "
+style = "bold fg:#94e2d5"
+format = " [$symbol$context(::$namespace)]($style)"
+
+# -------------------- AWS -------------------------------
+
+[aws]
+disabled = false
+symbol = "☁ "
+style = "bold fg:#f9e2af"
+format = " [$symbol$profile(::$region)]($style)"
+
+# -------------------- COMMAND DURATION --------------------
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = false
+style = "fg:#f9e2af"
+format = " took [$duration]($style)"
+
+# -------------------- PROMPT CHARACTER -------------------
+
+[character]
+success_symbol = "[❯](bold fg:#a6e3a1)"
+error_symbol = "[❯](bold fg:#f38ba8)"
+vimcmd_symbol = "[❮](bold fg:#89b4fa)"
+
