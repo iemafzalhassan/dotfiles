@@ -1,74 +1,122 @@
-
 # ==========================================================
 # AFZAL HASSAN | STARSHIP PROMPT
-# Catppuccin Mocha | DevOps Command Center
+# Minimal single line | Catppuccin Mocha colors
+# Left: folder, git, k8s, language versions, prompt char
+# Right: last command duration, clock
 # ==========================================================
 
 add_newline = true
-command_timeout = 1000
+command_timeout = 800
 scan_timeout = 30
 
 format = """
-[╭─](bold fg:#89b4fa)\
 $directory\
 $git_branch\
+$git_state\
 $git_status\
 $kubernetes\
-$aws\
-$cmd_duration\
-$line_break\
-[╰─](bold fg:#89b4fa)\
-$character
-"""
+$nodejs\
+$python\
+$golang\
+$rust\
+$java\
+$terraform\
+$character"""
+
+right_format = """$cmd_duration$time"""
+
+# -------------------- PROMPT CHAR -------------------------
+
+[character]
+success_symbol = "[❯](bold #a6e3a1)"
+error_symbol = "[❯](bold #f38ba8)"
+vimcmd_symbol = "[❮](bold #cba6f7)"
 
 # -------------------- DIRECTORY ---------------------------
 
 [directory]
-style = "bold fg:#89b4fa"
+style = "bold #89b4fa"
+format = "[$path]($style)[$read_only]($read_only_style) "
 truncation_length = 3
 truncate_to_repo = true
 read_only = " 󰌾"
-read_only_style = "bold fg:#f38ba8"
+read_only_style = "#f38ba8"
 
-# -------------------- GIT -------------------------------
+# -------------------- GIT ---------------------------------
 
 [git_branch]
 symbol = " "
-style = "bold fg:#cba6f7"
-format = " [$symbol$branch]($style)"
+style = "#cba6f7"
+format = "[$symbol$branch]($style) "
+
+[git_state]
+style = "#f9e2af"
+format = "[\\($state( $progress_current/$progress_total)\\)]($style) "
 
 [git_status]
-style = "bold fg:#f9e2af"
-format = " [$all_status$ahead_behind]($style)"
+style = "#f9e2af"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "≡"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
 
-# -------------------- KUBERNETES -------------------------
+# -------------------- KUBERNETES --------------------------
 
 [kubernetes]
 disabled = false
 symbol = "󱃾 "
-style = "bold fg:#94e2d5"
-format = " [$symbol$context(::$namespace)]($style)"
+style = "#94e2d5"
+format = "[$symbol$context( \\($namespace\\))]($style) "
 
-# -------------------- AWS -------------------------------
+# -------------------- LANGUAGES ---------------------------
+# Shown only inside a project that uses them.
 
-[aws]
-disabled = false
-symbol = "☁ "
-style = "bold fg:#f9e2af"
-format = " [$symbol$profile(::$region)]($style)"
+[nodejs]
+symbol = " "
+style = "#a6e3a1"
+format = "[$symbol$version]($style) "
 
-# -------------------- COMMAND DURATION --------------------
+[python]
+symbol = " "
+style = "#f9e2af"
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[golang]
+symbol = " "
+style = "#89dceb"
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = " "
+style = "#fab387"
+format = "[$symbol$version]($style) "
+
+[java]
+symbol = " "
+style = "#eba0ac"
+format = "[$symbol$version]($style) "
+
+[terraform]
+symbol = "󱁢 "
+style = "#b4befe"
+format = "[$symbol$version( $workspace)]($style) "
+
+# -------------------- RIGHT SIDE --------------------------
 
 [cmd_duration]
 min_time = 2000
-show_milliseconds = false
-style = "fg:#f9e2af"
-format = " took [$duration]($style)"
+style = "#6c7086"
+format = "[ $duration]($style) "
 
-# -------------------- PROMPT CHARACTER -------------------
-
-[character]
-success_symbol = "[❯](bold fg:#a6e3a1)"
-error_symbol = "[❯](bold fg:#f38ba8)"
-vimcmd_symbol = "[❮](bold fg:#89b4fa)"
-
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "#6c7086"
+format = "[$time]($style)"
