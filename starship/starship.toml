@@ -21,6 +21,7 @@ $golang\
 $rust\
 $java\
 $terraform\
+$line_break\
 $character"""
 
 right_format = """$cmd_duration$time"""
@@ -28,8 +29,8 @@ right_format = """$cmd_duration$time"""
 # -------------------- PROMPT CHAR -------------------------
 
 [character]
-success_symbol = "[❯](bold #a6e3a1)"
-error_symbol = "[❯](bold #f38ba8)"
+success_symbol = "[>](bold #a6e3a1)"
+error_symbol = "[>](bold #f38ba8)"
 vimcmd_symbol = "[❮](bold #cba6f7)"
 
 # -------------------- DIRECTORY ---------------------------
