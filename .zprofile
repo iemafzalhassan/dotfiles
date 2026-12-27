@@ -9,3 +9,6 @@ fi
 
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
+
+# OrbStack: command-line tools and integration (skipped if not installed)
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
